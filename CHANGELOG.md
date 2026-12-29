@@ -4,6 +4,17 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
+### Added
+
+- Coca-Cola and Pepsi Blender variants with 4K wraps and an in-viewer can selector.
+
+### Changed
+
+- Renamed the viewer and repository to Citrus Orbit and updated the preview, links and package metadata.
+- Updated the checkout and Node setup actions in CI.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added
@@ -12,5 +23,6 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - Blender scene generator, 8K wrap, curved lettering and adjustable condensation.
 - Reproducible npm build, lint checks, geometry tests and GitHub contribution templates.
 
-[Unreleased]: https://github.com/trythinking0/sumol-studio/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/trythinking0/sumol-studio/releases/tag/v0.1.0
+[Unreleased]: https://github.com/trythinking0/citrus-orbit/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/trythinking0/citrus-orbit/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/trythinking0/citrus-orbit/releases/tag/v0.1.0

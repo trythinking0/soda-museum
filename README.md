@@ -1,28 +1,31 @@
-# Sumol Studio
+# Citrus Orbit
 
-Explore a Blender-built 330 mL orange soda can in an interactive Three.js viewer that fits in one offline HTML file.
+Explore Blender-built 330 mL Sumol Orange, Coca-Cola and Pepsi cans in an interactive Three.js viewer that fits in one offline HTML file.
 
 [![License](https://img.shields.io/badge/license-MIT-15803d)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/trythinking0/sumol-studio)](https://github.com/trythinking0/sumol-studio/releases)
-[![CI status](https://github.com/trythinking0/sumol-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/trythinking0/sumol-studio/actions/workflows/ci.yml)
-[![Package downloads](https://img.shields.io/github/downloads/trythinking0/sumol-studio/total?label=package%20downloads)](https://github.com/trythinking0/sumol-studio/releases)
+[![Release](https://img.shields.io/github/v/release/trythinking0/citrus-orbit)](https://github.com/trythinking0/citrus-orbit/releases)
+[![CI status](https://github.com/trythinking0/citrus-orbit/actions/workflows/ci.yml/badge.svg)](https://github.com/trythinking0/citrus-orbit/actions/workflows/ci.yml)
+[![Package downloads](https://img.shields.io/github/downloads/trythinking0/citrus-orbit/total?label=package%20downloads)](https://github.com/trythinking0/citrus-orbit/releases)
 
 ![The interactive can in the light studio, with camera presets below it](docs/viewer.png)
 
 ## Features
 
+- Switch the can above the viewer while keeping your angle, lighting and condensation settings.
 - Inspect the scored aluminum lid, pierced tab and concave base from four camera presets.
 - Adjust 650 water beads and 3,500 mist droplets drawn in two instanced layers.
-- Zoom in on the 8K wrap and curved lettering, or switch between light and dark studio settings.
+- Zoom in on the 8K Sumol wrap and curved lettering or the 4K cola wraps, or switch between light and dark studio settings.
 - Share the built HTML file without a server, CDN or runtime downloads.
 
 ## Quickstart
 
+[Download the standalone viewer](https://github.com/trythinking0/citrus-orbit/releases/latest/download/index.html) and open it locally, or build it from source.
+
 Use Node.js 24 and npm. The web build includes precomputed assets, so you can skip Blender.
 
 ```sh
-git clone https://github.com/trythinking0/sumol-studio.git
-cd sumol-studio
+git clone https://github.com/trythinking0/citrus-orbit.git
+cd citrus-orbit
 npm ci
 npm run build
 ```
@@ -52,4 +55,4 @@ Edit the interface in `src/ui.html` and the renderer in `src/viewer.js`. Run `np
 
 ## License and artwork
 
-[MIT](LICENSE) covers the project code. The built viewer includes the Three.js license. This is an independent visualization. SUMOL branding and packaging belong to their respective owners and are outside the code license. The back label is an interpretation, and the dimensions are representative. See the [changelog](CHANGELOG.md).
+[MIT](LICENSE) covers the project code. The built viewer includes the Three.js license. This is an independent visualization. SUMOL, Coca-Cola and Pepsi branding and packaging belong to their respective owners and are outside the code license. The labels are stylized interpretations, and the dimensions are representative. See the [changelog](CHANGELOG.md).

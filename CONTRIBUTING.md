@@ -1,4 +1,4 @@
-# Contributing to Sumol Studio
+# Contributing to Citrus Orbit
 
 ## Report an issue
 
@@ -39,3 +39,15 @@ These steps overwrite both exported assets and create `dist/Sumol Orange.blend`.
 ## Submit a pull request
 
 Commit only the sources and intentional asset changes. Push your branch to your fork, open a pull request against main and link the issue. Describe the user-visible change, tests run and any remaining limitations. Include setup steps for new dependencies. After the integration is enabled, comment `@codex review` to request feedback. Resolve the review with the primary maintainer.
+
+## Coca-Cola and Pepsi variants
+
+After building the base scene, run the following from the root to regenerate the two wraps, pack both Blender projects and refresh the viewer.
+
+```sh
+.venv/bin/python tools/colas.py
+blender --background --factory-startup --python-exit-code 1 --python tools/variants.py
+npm test
+```
+
+The label generator uses Arial Black and Snell Roundhand Black on macOS. Set COLA_BOLD and COLA_SCRIPT to equivalent licensed font paths and COLA_FACE to the script face index (0 for a single face). The viewer uses the shared Blender mesh and hides the Sumol-specific lettering on the cola variants.

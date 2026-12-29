@@ -77,3 +77,15 @@ test("model arrays fit their buffers, reference valid vertices and retain drople
       assert.equal(p.matrices[1] / 16, p.kind === "drop" ? 650 : 3500);
   }
 });
+
+test("both Blender variants include the 4K wrap and a selector", () => {
+  for (const brand of ["cola", "pepsi"]) {
+    const png = payload(brand);
+    assert.deepEqual(png, readFileSync("assets/" + brand + ".png"));
+    assert.deepEqual(
+      [png.readUInt32BE(16), png.readUInt32BE(20)],
+      [4096, 4096],
+    );
+    assert.ok(html.includes('data-brand="' + brand + '"'));
+  }
+});

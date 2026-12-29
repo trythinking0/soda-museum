@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Sumol Orange · 330 mL</title>
+    <title>Citrus Orbit · Can Studio</title>
     <style>
       :root {
         --ink: #1d2524;
@@ -391,6 +391,56 @@
           transition-duration: 0.01ms !important;
         }
       }
+
+      #brands {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        top: var(--pad);
+        display: flex;
+        gap: 3px;
+        padding: 4px;
+        border-radius: 32px;
+      }
+      #brands button {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 0 15px;
+        height: 32px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      #brands button:before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 100%;
+        background: var(--swatch);
+      }
+      #brands [aria-pressed="true"] {
+        background: var(--on);
+        box-shadow: 0 1px 5px #0001;
+      }
+      @media (max-width: 780px) {
+        #brands {
+          top: calc(max(var(--pad), env(safe-area-inset-top)) + 48px);
+        }
+        #brands button {
+          padding: 0 10px;
+          font-size: 12px;
+          white-space: nowrap;
+        }
+      }
+      @media (max-height: 540px) {
+        #brands {
+          left: 12px;
+          top: 69px;
+          transform: none;
+          flex-direction: column;
+          border-radius: 18px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -398,13 +448,24 @@
       id="view"
       aria-label="Interactive Sumol Orange can. Drag to rotate and pinch or scroll to zoom."
     ></canvas>
+    <div class="glass" id="brands" role="group" aria-label="Select a can">
+      <button data-brand="print" aria-pressed="true" style="--swatch: #159149">
+        Sumol
+      </button>
+      <button data-brand="cola" aria-pressed="false" style="--swatch: #e50920">
+        Coca-Cola
+      </button>
+      <button data-brand="pepsi" aria-pressed="false" style="--swatch: #125ae6">
+        Pepsi
+      </button>
+    </div>
     <header>
       <h1>
         <svg aria-hidden="true" width="23" height="27" viewBox="0 0 24 28">
           <path fill="#15814b" d="M11 7Q11 0 21 1Q20 8 11 7" />
           <circle cx="11.5" cy="17" r="10.5" fill="#ff9516" />
           <path fill="#ffba38" d="M2 17A9.5 9.5 0 0 1 11.5 7.5L11.5 17Z" /></svg
-        >Sumol Orange <small>330 mL</small>
+        >Citrus Orbit <small>330 mL</small>
       </h1>
       <div class="tools">
         <button

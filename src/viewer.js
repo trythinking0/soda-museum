@@ -202,6 +202,46 @@ async function start() {
     part.name = kind;
     scene.add(part);
   }
+  const choices = [...document.querySelectorAll("[data-brand]")];
+  const textures = new Map([["print", Promise.resolve(map)]]);
+  const lettering = scene.getObjectByName("text");
+  let selection = 0;
+  for (const button of choices)
+    button.onclick = async () => {
+      const brand = button.dataset.brand;
+      const token = ++selection;
+      if (!textures.has(brand))
+        textures.set(
+          brand,
+          new T.TextureLoader().loadAsync(
+            "data:image/png;base64," +
+              document.getElementById(brand).textContent.trim(),
+          ),
+        );
+      const next = await textures.get(brand);
+      if (token !== selection) return;
+      next.colorSpace = T.SRGBColorSpace;
+      next.anisotropy = map.anisotropy;
+      mat.ink.map = next;
+      lettering.visible = brand === "print";
+      canvas.setAttribute(
+        "aria-label",
+        "Interactive " +
+          button.textContent +
+          " can. Drag to rotate and pinch or scroll to zoom.",
+      );
+      for (const choice of choices)
+        choice.setAttribute("aria-pressed", String(choice === button));
+      if (!reduce)
+        canvas.animate(
+          [
+            { opacity: 0.55, transform: "scale(.97)" },
+            { opacity: 1, transform: "scale(1)" },
+          ],
+          { duration: 320, easing: "ease-out" },
+        );
+      dirty = true;
+    };
   const shadow = softShadow(scene);
   const orbit = new OrbitControls(camera, canvas);
   orbit.enableDamping = true;
@@ -246,7 +286,10 @@ async function start() {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
-    const available = Math.max(0.56, Math.min(0.77, 1 - 174 / h));
+    const available = Math.max(
+      0.56,
+      Math.min(0.73, 1 - (w <= 780 ? 240 : 202) / h),
+    );
     const fit = Math.max(146 / available, (86 * h) / w);
     camera.aspect = w / h;
     camera.fov = (360 / pi) * Math.atan(fit / (2 * 620));

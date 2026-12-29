@@ -36,6 +36,8 @@ const markup = template.replace(
   () =>
     embed("model.bin", "payload") +
     embed("print.png", "print") +
+    embed("cola.png", "cola") +
+    embed("pepsi.png", "pepsi") +
     "<script>/*" +
     license +
     "*/\n" +
