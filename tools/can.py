@@ -98,7 +98,7 @@ root.empty_display_size=33
 root.empty_display_type='CIRCLE'
 root['Dimensions']='Ø 58 × 146 mm'
 root['Finish']='Printed and varnished aluminium'
-root['Artwork']='Original vector reconstruction from front photograph. Rear panel is an interpretation.'
+root['Artwork']='Original vector reconstruction from front photograph. Rear panel reconstructed from the PT/ES 330 ml edition.'
 for ob in add_metal():
     for c in list(ob.users_collection):c.objects.unlink(ob)
     metal.objects.link(ob)
@@ -219,16 +219,6 @@ def lettering(text,x,y,w,h,back=False,spacing=1.0):
 lettering('ORANGE',-5,1407,282,42,spacing=1.06)
 lettering('WITH FRUIT JUICE AND PULP. SLIGHTLY SPARKLING',0,1461,630,20)
 lettering('AVEC JUS ET PULPE DE FRUIT. LÉGÈREMENT PÉTILLANT',0,1494,680,24)
-lettering('ORANGE',0,519,221,32,True,1.14)
-for y,txt,w,ht in [
-    (673,'WITH FRUIT JUICE AND PULP.',412,22),
-    (711,'SLIGHTLY SPARKLING',313,22),
-    (786,'AVEC JUS ET PULPE DE FRUIT.',430,22),
-    (824,'LÉGÈREMENT PÉTILLANT',366,25),
-    (900,'COM SUMO E POLPA DE FRUTA.',448,22),
-    (938,'LIGEIRAMENTE GASEIFICADO',419,22),
-    (1388,'330 ml',192,42)]:
-    lettering(txt,0,y,w,ht,True)
 bpy.data.fonts.remove(font)
 
 # Clear dielectric caps with a shadow pass that approximates transmitted caustics.
@@ -322,7 +312,9 @@ for hero,count in [(True,650),(False,3500)]:
         # No bead is allowed to distort the fine type on either face.
         arc=abs(a)*29
         if arc<32+rad and ((-59.7-rad*1.35<z<-53.2+rad*1.35) or (arc<14+rad and -52.1-rad*1.35<z<-47+rad*1.35)):continue
-        if pi*29-arc<22+rad and ( -11-rad*1.35<z<18.5+rad*1.35 or 26-rad*1.35<z<31+rad*1.35 or -51-rad*1.35<z<-45+rad*1.35 ):continue
+        if pi*29-arc < 32+rad and -66<z<66:continue
+        if .84<a<1.70 and -67<z<-34:continue
+        if .56<a<.95 and abs(z)<28 and hero:continue
         rr=radius(z)
         co=Vector((rr*sin(a),-rr*cos(a),z))
         cell=tuple(math.floor(x/5) for x in co)

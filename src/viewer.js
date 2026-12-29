@@ -127,7 +127,7 @@ async function start() {
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.03;
+  renderer.toneMappingExposure = 0.94;
   renderer.outputColorSpace = T.SRGBColorSpace;
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(17, 1, 2.5, 2200);
@@ -145,7 +145,9 @@ async function start() {
   scene.add(new T.HemisphereLight(0xfffaf3, 0xd7e2ee, 0.39));
   const [shapes, map] = await Promise.all([file, keyArt]);
   map.colorSpace = T.SRGBColorSpace;
-  map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  map.wrapS = T.RepeatWrapping;
+  const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  map.anisotropy = anisotropy;
   const mat = {
     ink: new T.MeshPhysicalMaterial({
       map,
@@ -184,7 +186,7 @@ async function start() {
       metalness: 0,
       thickness: 0.5,
       specularIntensity: 1,
-      envMapIntensity: 1.8,
+      envMapIntensity: 1.35,
     }),
   };
   mat.mist = mat.drop;
@@ -203,25 +205,28 @@ async function start() {
     scene.add(part);
   }
   const choices = [...document.querySelectorAll("[data-brand]")];
-  const textures = new Map([["print", Promise.resolve(map)]]);
+  let activeBrand = "print";
   const lettering = scene.getObjectByName("text");
   let selection = 0;
   for (const button of choices)
     button.onclick = async () => {
       const brand = button.dataset.brand;
       const token = ++selection;
-      if (!textures.has(brand))
-        textures.set(
-          brand,
-          new T.TextureLoader().loadAsync(
-            "data:image/png;base64," +
-              document.getElementById(brand).textContent.trim(),
-          ),
-        );
-      const next = await textures.get(brand);
-      if (token !== selection) return;
+      if (brand === activeBrand) return;
+      // Release the previous 8K allocation rather than retaining three GPU mip chains.
+      const next = await new T.TextureLoader().loadAsync(
+        "data:image/png;base64," +
+          document.getElementById(brand).textContent.trim(),
+      );
+      if (token !== selection) {
+        next.dispose();
+        return;
+      }
+      activeBrand = brand;
+      mat.ink.map.dispose();
       next.colorSpace = T.SRGBColorSpace;
-      next.anisotropy = map.anisotropy;
+      next.wrapS = T.RepeatWrapping;
+      next.anisotropy = anisotropy;
       mat.ink.map = next;
       lettering.visible = brand === "print";
       canvas.setAttribute(
@@ -449,7 +454,7 @@ async function start() {
       lights[0].intensity = 1.42 - 0.56 * mood;
       lights[1].intensity = 0.7 - 0.49 * mood;
       lights[2].intensity = 2.42 + mood;
-      renderer.toneMappingExposure = 1.03 - 0.11 * mood;
+      renderer.toneMappingExposure = 0.94 - 0.11 * mood;
       dirty = true;
     }
     if (density !== wantDensity) {

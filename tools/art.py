@@ -193,39 +193,5 @@ def wordmark(cx,cy,scale=1):
     ink.ellipse((p-a,q-b,p+a,q+b),outline='#ffffee',width=max(1,round(1.5*scale*sx)))
     printline('R',cx+scale*(414-.046*144),cy+scale*(-144-.055*414),9*scale,13*scale)
 wordmark(0,751)
-printline('ORANGE',-5,1407,282,42,'Arial Bold',tracking=10)
-printline('WITH FRUIT JUICE AND PULP. SLIGHTLY SPARKLING',0,1461,625,20,'Arial Bold',tracking=0)
-printline('AVEC JUS ET PULPE DE FRUIT. LÉGÈREMENT PÉTILLANT',0,1493,680,24,'Arial Bold',tracking=0)
-# Additional print, wrapped continuously across the UV seam.
-im=ImageChops.offset(im,S//2,0)
-ink=ImageDraw.Draw(im)
-wordmark(0,363,.60)
-printline('ORANGE',0,519,221,32,tracking=22)
-def rule(y,w):
-    ink.line((point(-w/2,y),point(w/2,y)),fill='#cce6bf',width=round(1.4*sy))
-rule(617,476)
-for y,txt,w,ht in [
- (673,'WITH FRUIT JUICE AND PULP.',412,22),
- (711,'SLIGHTLY SPARKLING',313,22),
- (786,'AVEC JUS ET PULPE DE FRUIT.',430,22),
- (824,'LÉGÈREMENT PÉTILLANT',366,25),
- (900,'COM SUMO E POLPA DE FRUTA.',448,22),
- (938,'LIGEIRAMENTE GASEIFICADO',419,22)]:
-    printline(txt,0,y,w,ht)
-rule(992,476)
-# Small geometric fruit roundel on the back of the can.
-def disk(x,y,r,c):
-    ink.ellipse((*point(x-r,y-r),*point(x+r,y+r)),fill=c)
-disk(0,1170,108,'#ffb20e')
-disk(0,1170,99,'#fff3c6')
-for i in range(9):
-    a=2*pi*i/9-.22
-    b=a+.63
-    def vertex(t,r):return r*cos(t),1170+r*sin(t)
-    path('#ff9500',point,vertex(a,9),vertex(a,91),vertex(a+.31,91),vertex(b,91))
-    path('#ffce0c',point,vertex(a+.31,91),vertex(b,91),vertex(a,9))
-    path('#ff7011',point,vertex(a,91),vertex(a+.32,91),vertex(a+.23,49))
-disk(0,1170,6,'#ffecad')
-printline('330 ml',0,1388,192,42)
-im=ImageChops.offset(im,-S//2,0)
-im.save(base.parent/'assets/print.png',compress_level=3)
+from sumol_back import panel
+panel(im).save(base.parent/'assets/print.png',compress_level=4)

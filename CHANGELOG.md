@@ -4,6 +4,13 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
+### Changed
+
+- Rebuilt Coca-Cola and Pepsi artwork and added market-specific ingredient and nutrition panels to all three 8K wraps.
+- Cleared large drops from the fine print and released inactive WebGL textures when switching cans.
+
 ## [0.2.0] - 2026-12-29
 
 ### Added
@@ -23,6 +30,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - Blender scene generator, 8K wrap, curved lettering and adjustable condensation.
 - Reproducible npm build, lint checks, geometry tests and GitHub contribution templates.
 
-[Unreleased]: https://github.com/trythinking0/citrus-orbit/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/trythinking0/citrus-orbit/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/trythinking0/citrus-orbit/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/trythinking0/citrus-orbit/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/trythinking0/citrus-orbit/releases/tag/v0.1.0

@@ -45,9 +45,10 @@ Commit only the sources and intentional asset changes. Push your branch to your 
 After building the base scene, run the following from the root to regenerate the two wraps, pack both Blender projects and refresh the viewer.
 
 ```sh
+.venv/bin/python -m pip install resvg-py qrcode
 .venv/bin/python tools/colas.py
 blender --background --factory-startup --python-exit-code 1 --python tools/variants.py
 npm test
 ```
 
-The label generator uses Arial Black and Snell Roundhand Black on macOS. Set COLA_BOLD and COLA_SCRIPT to equivalent licensed font paths and COLA_FACE to the script face index (0 for a single face). The viewer uses the shared Blender mesh and hides the Sumol-specific lettering on the cola variants.
+Use PEPSI_FONT and PEPSI_BOLD to supply regular and bold TrueType fonts with Cyrillic support for the Pepsi and Sumol panels. Use COLA_BOLD and COLA_NARROW for Coca-Cola. The web viewer shares the Blender geometry across all three cans and hides the Sumol-specific front lettering for the colas.

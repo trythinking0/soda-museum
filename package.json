@@ -1,6 +1,6 @@
 {
   "name": "citrus-orbit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "A self-contained Three.js can viewer with Blender source tools",
   "license": "MIT",
