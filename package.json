@@ -1,0 +1,17 @@
+{
+  "name": "sumol-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A self-contained Three.js can viewer with Blender source tools",
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "build": "node tools/build.js",
+    "lint": "eslint src tools tests && prettier --check src tools/*.js tests",
+    "test": "npm run build && node --test",
+    "format": "prettier --write src tools/*.js tests"
+  },
+  "dependencies": {"three": "0.175.0"},
+  "devDependencies": {"esbuild": "0.28.1", "prettier": "3.8.1", "eslint": "10.15.0"}
+}
