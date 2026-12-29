@@ -1,6 +1,6 @@
 {
-  "name": "citrus-orbit",
-  "version": "0.3.0",
+  "name": "soda-museum",
+  "version": "0.3.1",
   "private": true,
   "description": "A self-contained Three.js can viewer with Blender source tools",
   "license": "MIT",

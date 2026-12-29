@@ -77,13 +77,18 @@ def globe(im, cx, cy, radius, front=False):
     def xy(x, y):
         dx = (x-339) / 379
         if front:
-            # At glancing angles a tangent extension avoids a folded print.
-            q = min(.79, abs(dx))
-            theta = math.asin(1.075*q) + (abs(dx)-q)*1.69
-            mx = math.copysign(theta*RADIUS, dx)
+            # Inverse cylinder projection at the front camera's 620 mm distance.
+            # Correct both axes for perspective so the printed circle stays round.
+            ratio = RADIUS / 620
+            projected = dx * radius / RADIUS
+            theta = math.asin(projected / math.hypot(1, projected * ratio))
+            theta -= math.atan(projected * ratio)
+            mx = theta * RADIUS
+            radius_scale = 1 - ratio * math.cos(theta)
         else:
             mx = dx*radius
-        return round(SIZE/2+(cx+mx)*KX), round((cy+(y-432)*radius/379)*KY)
+            radius_scale = 1
+        return round(SIZE/2+(cx+mx)*KX), round((cy+(y-432)*radius*radius_scale/379)*KY)
 
     def shape(fill, *parts):
         pen.polygon([xy(x, y) for x, y in bezier(*parts)], fill)
@@ -215,13 +220,13 @@ def rear(im):
     # Ukrainian copy is condensed, retaining the package's numerical data.
     globe(im,19.15,21.58,7.65)
     labels = [
-        "ПЕПСІ-КОЛА • НАПІЙ БЕЗАЛКОГОЛЬНИЙ",
-        "СИЛЬНОГАЗОВАНИЙ, З АРОМАТИЗАТОРАМИ,",
-        "ЦУКРОМ І ПІДСОЛОДЖУВАЧАМИ",
-        "Склад: підготовлена питна вода, цукор, вуглекислий",
-        "газ, карамельний барвник (цукровий колер IV),",
-        "ароматизатори, ортофосфорна кислота для регулювання",
-        "кислотності, кофеїн, ацесульфам калію і сукралоза.",
+        "PEPSI-COLA  •  CARBONATED SOFT DRINK",
+        "WITH SUGAR AND SWEETENERS",
+        "INGREDIENTS",
+        "Purified water, sugar, carbon dioxide, colour",
+        "(caramel E150d), flavourings, acidity regulator",
+        "(phosphoric acid), caffeine and sweeteners",
+        "(acesulfame potassium and sucralose).",
         "Поживна цінність у 100 мл (ml) готового напою",
         "Енергетична цінність: 120 кДж (kJ) / 28 ккал (kcal).",
         "Жири: 0 г, у тому числі насичені жирні кислоти: 0 г.",
@@ -246,7 +251,7 @@ def rear(im):
         "ДСТУ 4069. Номінальний об’єм напою: 330 мл (ml).",
     ]
     for i, label in enumerate(labels):
-        lettering(im,label,-24,30.85+i*2.35,38 if i in (2,22) else 51.8,
+        lettering(im,label,-24,30.85+i*2.35,{1:39, 2:17, 6:44, 22:38}.get(i,51.8),
                   1.94 if i<3 else 1.98,i in (0,1,2,7,23))
     lettering(im,"НАПІЙ БЕЗАЛКОГОЛЬНИЙ СИЛЬНОГАЗОВАНИЙ",-29.71,39.29,2.68,52.07,True, True)
     ean(im,-5.2,99.95,"4823063126878")
@@ -255,7 +260,7 @@ def rear(im):
 
 def main():
     im = Image.new("RGB",(SIZE,SIZE),BLUE)
-    globe(im,0,64.78,31.72,front=True)
+    globe(im,0,64.78,28.25,front=True)
     side(im)
     im = ImageChops.offset(im,SIZE//2,0)
     rear(im)

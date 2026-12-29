@@ -1,11 +1,11 @@
-# Citrus Orbit
+# Soda Museum
 
 Explore Blender-built 330 mL Sumol Orange, Coca-Cola and Pepsi cans in an interactive Three.js viewer that fits in one offline HTML file.
 
 [![License](https://img.shields.io/badge/license-MIT-15803d)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/trythinking0/citrus-orbit)](https://github.com/trythinking0/citrus-orbit/releases)
-[![CI status](https://github.com/trythinking0/citrus-orbit/actions/workflows/ci.yml/badge.svg)](https://github.com/trythinking0/citrus-orbit/actions/workflows/ci.yml)
-[![Package downloads](https://img.shields.io/github/downloads/trythinking0/citrus-orbit/total?label=package%20downloads)](https://github.com/trythinking0/citrus-orbit/releases)
+[![Release](https://img.shields.io/github/v/release/trythinking0/soda-museum)](https://github.com/trythinking0/soda-museum/releases)
+[![CI status](https://github.com/trythinking0/soda-museum/actions/workflows/ci.yml/badge.svg)](https://github.com/trythinking0/soda-museum/actions/workflows/ci.yml)
+[![Package downloads](https://img.shields.io/github/downloads/trythinking0/soda-museum/total?label=package%20downloads)](https://github.com/trythinking0/soda-museum/releases)
 
 ![The interactive can in the light studio, with camera presets below it](docs/viewer.png)
 
@@ -19,13 +19,13 @@ Explore Blender-built 330 mL Sumol Orange, Coca-Cola and Pepsi cans in an intera
 
 ## Quickstart
 
-[Download the standalone viewer](https://github.com/trythinking0/citrus-orbit/releases/latest/download/index.html) and open it locally, or build it from source.
+[Download the standalone viewer](https://github.com/trythinking0/soda-museum/releases/latest/download/index.html) and open it locally, or build it from source.
 
 Use Node.js 24 and npm. The web build includes precomputed assets, so you can skip Blender.
 
 ```sh
-git clone https://github.com/trythinking0/citrus-orbit.git
-cd citrus-orbit
+git clone https://github.com/trythinking0/soda-museum.git
+cd soda-museum
 npm ci
 npm run build
 ```
@@ -59,7 +59,7 @@ Edit the interface in `src/ui.html` and the renderer in `src/viewer.js`. Run `np
 - [Coca-Cola Portugal](https://www.coca-cola.com/pt/pt/brands/coca-cola) informed the script and wave. The [Portuguese can photograph](https://ireland.apollo.olxcdn.com/v1/files/h8kxadwtvhqp1-PT/image) and [330 mL retail listing](https://www.auchan.pt/pt/bebidas-e-garrafeira/refrigerantes/refrigerantes-colas/refrigerante-com-gas-coca-cola-original-0.33l-%28sdr%29/4014663.html) informed the reconstructed back. [Wordmark source](https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg).
 - [PepsiCo Ukraine](https://products.pepsico.ua/products/pepsi-cola-033l-zbsleek-1-24-uacp) provided the multi-angle references for the globe, Ukrainian declaration, barcode and side energy mark.
 
-Packaging varies by market. The models share representative aluminum ends and omit batch-specific stamps. Refer to the physical packaging for dietary information.
+Coca-Cola and Pepsi ingredient lists are translated into English. Packaging varies by market. The models share representative aluminum ends and omit batch-specific stamps. Refer to the physical packaging for dietary information.
 
 ## License and artwork
 

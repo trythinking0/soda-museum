@@ -197,10 +197,10 @@ def back():
     text("SABOR ORIGINAL", -14.44, 19.71, 20.86, 1.82, font=BOLD, tracking=12)
     text("330 ml", 10.77, 16.2, 21.44, 6.32)
     text("℮", 23.41, 16.75, 3.75, 3.71, font=BOLD)
-    text("REFRIGERANTE DE EXTRATOS VEGETAIS", 0, 25.71, 51.45, 2.58, font=BOLD)
-    for j, line in enumerate(["Ingredientes: água, açúcar, dióxido de carbono,",
-                              "corante: caramelo E-150d, acidificante: ácido",
-                              "fosfórico e aromas naturais (incluindo cafeína)."]):
+    text("CARBONATED SOFT DRINK", 0, 25.71, 38.45, 2.58, font=BOLD)
+    for j, line in enumerate(["Ingredients: Water, sugar, carbon dioxide,",
+                              "colour (caramel E150d), acid (phosphoric acid)",
+                              "and natural flavourings (including caffeine)."]):
         text(line, -25.54, 30.87+j*4.28, 51.12, 2.97, left=True)
     nutrition()
     for i, line in enumerate(["Servir fresco. Conservar em lugar fresco e seco,",

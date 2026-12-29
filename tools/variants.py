@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 for name, image in [('Coca-Cola', 'cola'), ('Pepsi', 'pepsi')]:
     bpy.ops.wm.open_mainfile(filepath=str(root/'dist'/'Sumol Orange.blend'))
     scene = bpy.context.scene
-    scene.name = 'Citrus Orbit | ' + name
+    scene.name = 'Soda Museum | ' + name
     scene['Model reference'] = name + ' • 330 mL packaging study'
     for obj in list(scene.objects):
         if 'Text' in obj:

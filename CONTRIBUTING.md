@@ -1,4 +1,4 @@
-# Contributing to Citrus Orbit
+# Contributing to Soda Museum
 
 ## Report an issue
 
